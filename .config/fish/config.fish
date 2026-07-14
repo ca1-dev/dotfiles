@@ -34,6 +34,7 @@ if status is-interactive
     source "$HOME/.local/bin/env.fish"
 
     set EDITOR nvim
+    set NIXPKGS_ALLOW_UNFREE 1
 
     # other
     type -q zoxide; and eval (zoxide init fish | source)
