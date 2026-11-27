@@ -3,7 +3,11 @@ local multiplexing = require('multiplexing')
 
 local env_theme = os.getenv('THEME')
 local theme
-local theme_file = io.open(os.getenv('HOME') .. '/.config/wezterm/themes/' .. (env_theme or '') .. '.lua', 'r')
+local theme_file = io.open(
+    os.getenv('HOME') ..
+    '/.config/wezterm/themes/' .. (env_theme or '') .. '.lua',
+    'r'
+)
 if theme_file then
     io.close(theme_file)
     theme = require('themes.' .. env_theme)
@@ -21,7 +25,7 @@ config.warn_about_missing_glyphs = false
 -- visual
 theme(config)
 config.animation_fps = 120
-config.font = wezterm.font('FiraCode Nerd Font Mono', { weight = 500, })
+config.font = wezterm.font('FiraCode Nerd Font Mono', { weight = 500 })
 config.font_size = 12.0
 config.adjust_window_size_when_changing_font_size = false
 config.bold_brightens_ansi_colors = false
@@ -38,19 +42,21 @@ config.window_padding = {
 -- keybinds
 config.disable_default_key_bindings = true
 local act = wezterm.action
-config.leader = { key = 'Space', mods = 'CTRL', }
+config.leader = { key = 'Space', mods = 'CTRL' }
 config.keys = {
-    { key = '+', mods = 'SHIFT|CTRL', action = act.IncreaseFontSize, },
-    { key = '_', mods = 'SHIFT|CTRL', action = act.DecreaseFontSize, },
-    { key = ')', mods = 'SHIFT|CTRL', action = act.ResetFontSize, },
+    { key = '+', mods = 'SHIFT|CTRL', action = act.IncreaseFontSize },
+    { key = '_', mods = 'SHIFT|CTRL', action = act.DecreaseFontSize },
+    { key = ')', mods = 'SHIFT|CTRL', action = act.ResetFontSize },
 
-    { key = 'c', mods = 'SHIFT|CTRL', action = act.CopyTo('Clipboard'), },
-    { key = 'c', mods = 'SUPER',      action = act.CopyTo('Clipboard'), },
-    { key = 'v', mods = 'SHIFT|CTRL', action = act.PasteFrom('Clipboard'), },
-    { key = 'v', mods = 'SUPER',      action = act.PasteFrom('Clipboard'), },
+    { key = 'c', mods = 'SHIFT|CTRL', action = act.CopyTo('Clipboard') },
+    { key = 'c', mods = 'SUPER',      action = act.CopyTo('Clipboard') },
+    { key = 'v', mods = 'SHIFT|CTRL', action = act.PasteFrom('Clipboard') },
+    { key = 'v', mods = 'SUPER',      action = act.PasteFrom('Clipboard') },
 
-    { key = 'p', mods = 'SHIFT|CTRL', action = act.ActivateCommandPalette, },
-    { key = 'r', mods = 'SHIFT|CTRL', action = act.ReloadConfiguration, },
+    { key = 'p', mods = 'SHIFT|CTRL', action = act.ActivateCommandPalette },
+    { key = 'r', mods = 'SHIFT|CTRL', action = act.ReloadConfiguration },
+
+    { key = 'r', mods = 'LEADER',     action = act.ShowDebugOverlay },
 }
 
 multiplexing(config)
