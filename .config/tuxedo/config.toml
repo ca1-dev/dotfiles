@@ -1,0 +1,12 @@
+# tuxedo config
+theme = TokyoNight Night
+density = comfortable
+sort = priority
+show_left = true
+show_right = true
+show_line_num = true
+show_status_bar = true
+show_done = false
+show_future = false
+share_token = 92a85581827b32e2f7a5214bd27f603b3ee7ab22bdf7672da6cb5dbd5c8742ea
+share_port = 45379
