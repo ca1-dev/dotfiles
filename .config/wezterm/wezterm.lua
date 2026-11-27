@@ -1,5 +1,6 @@
 local wezterm = require('wezterm')
 local multiplexing = require('multiplexing')
+local session = require('session')
 
 local env_theme = os.getenv('THEME')
 local theme
@@ -60,5 +61,6 @@ config.keys = {
 }
 
 multiplexing(config)
+session.apply(config)
 
 return config
