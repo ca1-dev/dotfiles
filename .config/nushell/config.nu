@@ -128,6 +128,12 @@ $env.config.hooks.pre_execution = ($env.config.hooks.pre_execution | append {||
     }
 )
 
+def mutt [account: int] {
+  with-env { ACCOUNT_NUMBER: ($account | into string) } {
+    ^neomutt
+  }
+}
+
 source ~/.zoxide.nu
 rm ~/.zoxide.nu
 
