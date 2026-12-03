@@ -88,11 +88,9 @@ require('hyprland.local')
 
 -- Autostart
 hl.on('hyprland.start', function()
-    hl.exec_cmd('nm-applet')
     hl.exec_cmd('hyprpaper --config ~/.config/hypr/themes/' ..
         os.getenv('THEME') .. '/hyprpaper.conf')
-    hl.exec_cmd('rm ~/.config/gtk-4.0/gtk.css')
-    hl.exec_cmd('ignis init')
+    hl.exec_cmd('noctalia')
     hl.exec_cmd('fcitx5')
     hl.exec_cmd('blueman-applet')
 end)
