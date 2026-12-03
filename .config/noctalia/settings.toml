@@ -1,0 +1,153 @@
+config_version = 20
+
+[audio]
+enable_sounds = false
+
+[bar.default]
+start = [ "workspaces" ]
+center = []
+end = [ "tray", "weather", "group:g1" ]
+margin_ends = 0
+radius = 0
+widget_spacing = 12
+
+    [[bar.default.capsule_group]]
+    fill = "secondary"
+    foreground = "on_secondary"
+    id = "g1"
+    members = [ "network", "battery", "notifications", "clock" ]
+    padding = 8.0
+    widget_spacing = 3
+
+[control_center]
+hidden_tabs = [ "calendar" ]
+
+    [[control_center.shortcuts]]
+    type = "audio"
+
+    [[control_center.shortcuts]]
+    type = "mic_mute"
+
+    [[control_center.shortcuts]]
+    type = "bluetooth"
+
+    [[control_center.shortcuts]]
+    type = "notification"
+
+    [[control_center.shortcuts]]
+    type = "caffeine"
+
+    [[control_center.shortcuts]]
+    type = "power_profile"
+
+[idle]
+behavior_order = [ "lock", "screen-off", "lock-and-suspend" ]
+pre_action_fade_seconds = 0
+
+    [idle.behavior.lock]
+    action = "command"
+    command = "hyprlock"
+    enabled = true
+    timeout = 600.0
+
+    [idle.behavior.screen-off]
+    action = "screen_off"
+    enabled = true
+    timeout = 660.0
+
+    [idle.behavior.lock-and-suspend]
+    action = "lock_and_suspend"
+    enabled = false
+    timeout = 900.0
+
+[location]
+auto_locate = true
+
+[notification]
+keep_dismissed_in_history = false
+
+[osd]
+background_opacity = 1
+
+    [osd.kinds]
+    media = false
+
+[shell]
+button_borders = false
+card_borders = false
+clipboard_enabled = false
+input_borders = false
+popup_borders = false
+
+    [shell.screen_corners]
+    enabled = true
+
+    [shell.session]
+    show_shortcuts = false
+
+        [[shell.session.actions]]
+        action = "lock"
+        command = "hyprlock"
+        enabled = true
+        shortcut = "1"
+
+        [[shell.session.actions]]
+        action = "logout"
+        enabled = true
+        shortcut = "2"
+
+        [[shell.session.actions]]
+        action = "lock_and_suspend"
+        enabled = false
+        shortcut = "3"
+
+        [[shell.session.actions]]
+        action = "reboot"
+        enabled = true
+        shortcut = "4"
+
+        [[shell.session.actions]]
+        action = "shutdown"
+        enabled = true
+        shortcut = "5"
+        variant = "destructive"
+
+[system.monitor]
+enabled = false
+
+[theme]
+builtin = "Tokyo-Night"
+mode = "dark"
+source = "builtin"
+
+    [theme.templates]
+    builtin_ids = [ "luciole" ]
+
+[wallpaper]
+directory = "~/Pictures/bgs"
+
+    [wallpaper.default]
+    path = "~/Pictures/bgs/tokyonight.png"
+
+[weather]
+refresh_minutes = 15
+
+[widget.battery]
+show_label = false
+
+[widget.clock]
+format = "{:%a %d %b %H:%M}"
+
+    [widget.clock.actions]
+    left = "panel-toggle control-center home"
+
+[widget.network]
+show_label = false
+
+[widget.weather]
+show_condition = false
+show_temperature = false
+
+[widget.workspaces]
+occupied_color = "primary"
+show_labels = false
